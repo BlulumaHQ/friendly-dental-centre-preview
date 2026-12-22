@@ -180,37 +180,8 @@ const FAQ = () => {
   const isZh = lang === "zh";
   const sections = getSections(lang);
 
-  // SEO: title, meta description, canonical, FAQPage JSON-LD
+  // FAQPage JSON-LD (title, description, canonical and hreflang are set by SeoHead)
   useEffect(() => {
-    const title = isZh
-      ? "Friendly Dental Centre 常見問題 | 列治文牙醫資訊"
-      : "Friendly Dental Centre FAQ | Richmond Dentist Information";
-    const description = isZh
-      ? "Friendly Dental Centre 列治文牙科診所常見問題：預約、保險、CDCP、停車、付款方式與服務項目資訊。"
-      : "Find answers to common questions about appointments, insurance, CDCP coverage, parking, payments, and dental services at Friendly Dental Centre in Richmond, BC.";
-
-    document.title = title;
-
-    const setMeta = (name: string, content: string) => {
-      let el = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute("name", name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-    setMeta("description", description);
-
-    // Canonical
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", "https://friendly-dental-centre-preview.lovable.app/faq");
-
     // FAQPage JSON-LD
     const allItems = sections.flatMap((s) => s.items);
     const jsonld = {
@@ -238,7 +209,7 @@ const FAQ = () => {
       const s = document.getElementById("faq-jsonld");
       if (s) s.remove();
     };
-  }, [lang, isZh, sections]);
+  }, [sections]);
 
   return (
     <div className="min-h-screen flex flex-col">
