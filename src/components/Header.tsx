@@ -2,14 +2,17 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Phone, MapPin, Menu, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { otherLocaleHref } from "@/lib/locale";
 import { BOOKING_URL } from "@/lib/booking";
 import logo from "@/assets/logo.svg";
 
 const Header = () => {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const otherHref = otherLocaleHref(lang === "en", location.pathname, location.search, location.hash);
+  const otherLang = lang === "en" ? "zh-Hant-TW" : "en";
 
   const scrollToSection = (sectionId: string) => {
     setMobileOpen(false);
@@ -75,12 +78,13 @@ const Header = () => {
             </a>
           </div>
           <div className="hidden sm:flex items-center gap-4 flex-shrink-0">
-            <button
-              onClick={() => setLang(lang === "en" ? "zh" : "en")}
+            <a
+              href={otherHref}
+              hrefLang={otherLang}
               className="px-3 py-1 rounded border border-primary-foreground/30 hover:bg-primary-foreground/10 transition-colors text-xs font-medium"
             >
               {lang === "en" ? "中文" : "English"}
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -115,13 +119,14 @@ const Header = () => {
 
           {/* Mobile controls: language switcher + menu toggle */}
           <div className="lg:hidden flex items-center gap-2">
-            <button
-              onClick={() => setLang(lang === "en" ? "zh" : "en")}
+            <a
+              href={otherHref}
+              hrefLang={otherLang}
               className="px-2.5 py-1 rounded border border-border hover:bg-muted transition-colors text-xs font-medium text-foreground"
               aria-label="Toggle language"
             >
               {lang === "en" ? "中文" : "EN"}
-            </button>
+            </a>
             <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2" aria-label="Toggle menu">
               {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>

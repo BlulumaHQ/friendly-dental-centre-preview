@@ -22,13 +22,13 @@ import {
 } from "@/components/ui/accordion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { BOOKING_URL } from "@/lib/booking";
+import { SITE_URL, localePath } from "@/lib/locale";
 import dentistWu from "@/assets/dentist-wu.jpg";
 import serviceImplants from "@/assets/service-implants.jpg";
 
 const CLINIC_PHONE_DISPLAY = "604-273-8315";
 const CLINIC_PHONE_TEL = "tel:6042738315";
 const CLINIC_NAME = "Friendly Dental Centre";
-const PAGE_URL = "https://friendlydental.ca/services/dental-implants";
 
 // analytics no-op safe wrapper
 const track = (event: string, payload: Record<string, unknown> = {}) => {
@@ -121,42 +121,13 @@ const faqGroups: { heading: string; items: { q: string; a: string }[] }[] = [
 const DentalImplants = () => {
   const { t, lang } = useLanguage();
 
-  // Update <title> and <meta description> for the current language.
+  // Title, description, canonical and hreflang are set by SeoHead.
   useEffect(() => {
     window.scrollTo(0, 0);
-    const title = t("impl.seo.title");
-    const desc = t("impl.seo.description");
-    document.title = title;
+  }, [lang]);
 
-    const setMeta = (attr: "name" | "property", key: string, content: string) => {
-      let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-    setMeta("name", "description", desc);
-    setMeta("property", "og:title", title);
-    setMeta("property", "og:description", desc);
-    setMeta("property", "og:type", "website");
-    setMeta("property", "og:url", PAGE_URL);
-    setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "twitter:title", title);
-    setMeta("name", "twitter:description", desc);
-
-    // canonical
-    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", PAGE_URL);
-    // html lang
-    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
-  }, [t, lang]);
+  const siteRoot = SITE_URL + localePath(lang === "zh", "/");
+  const pageUrl = SITE_URL + localePath(lang === "zh", "/services/dental-implants");
 
   const allFaqItems = faqGroups.flatMap((g) => g.items);
 
@@ -186,9 +157,9 @@ const DentalImplants = () => {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: t("impl.crumb.home"), item: "https://friendlydental.ca/" },
-          { "@type": "ListItem", position: 2, name: t("impl.crumb.services"), item: "https://friendlydental.ca/services" },
-          { "@type": "ListItem", position: 3, name: t("impl.crumb.implants"), item: PAGE_URL },
+          { "@type": "ListItem", position: 1, name: t("impl.crumb.home"), item: siteRoot },
+          { "@type": "ListItem", position: 2, name: t("impl.crumb.services"), item: SITE_URL + localePath(lang === "zh", "/services") },
+          { "@type": "ListItem", position: 3, name: t("impl.crumb.implants"), item: pageUrl },
         ],
       },
       {
