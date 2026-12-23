@@ -22,6 +22,7 @@ const HeroSection = () => {
         ) : (
           <video
             key="desktop"
+            poster="/videos/hero-desktop-poster.webp"
             autoPlay
             muted
             loop
