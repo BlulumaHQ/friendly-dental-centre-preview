@@ -33,6 +33,9 @@ const HeroSection = () => {
           </video>
         )}
         <div className="absolute inset-0 bg-black/25" />
+        {/* Darker behind the copy so it stays readable over the bookshelf: whole text block on phones, left side on larger screens */}
+        <div className="absolute inset-0 md:hidden bg-gradient-to-b from-black/45 via-black/55 via-50% to-black/10" />
+        <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-black/70 via-black/45 via-40% to-transparent to-75%" />
       </div>
 
       <div className="relative container mx-auto px-4 py-20">
